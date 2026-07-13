@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/entity/order_queue_item.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
@@ -28,11 +29,14 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF8F9FA),
+        backgroundColor: AppColors.background,
         appBar: AppBar(
-          title: const Text('Hàng đợi', style: TextStyle(fontWeight: FontWeight.bold)),
-          backgroundColor: const Color(0xFF00BFA5),
-          foregroundColor: Colors.white,
+          title: const Text(
+            'Hàng đợi',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          backgroundColor: AppColors.background,
+          foregroundColor: AppColors.text,
           elevation: 0,
           actions: [
             IconButton(
@@ -45,12 +49,15 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
             ),
           ],
           bottom: const TabBar(
-            indicatorColor: Colors.white,
+            indicatorColor: AppColors.primary,
             indicatorWeight: 3,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
+            labelColor: AppColors.primary,
+            unselectedLabelColor: AppColors.muted,
             labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-            unselectedLabelStyle: TextStyle(fontWeight: FontWeight.normal, fontSize: 14),
+            unselectedLabelStyle: TextStyle(
+              fontWeight: FontWeight.normal,
+              fontSize: 14,
+            ),
             tabs: [
               Tab(text: 'Đang chờ'),
               Tab(text: 'Đang pha'),
@@ -77,28 +84,39 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         }
-        
+
         if (snapshot.hasError) {
           return Center(child: Text('Lỗi: ${snapshot.error}'));
         }
-        
+
         final queueItems = snapshot.data;
-        
+
         if (queueItems == null || queueItems.isEmpty) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  status == 'Pending' ? Icons.timer_outlined : 
-                  status == 'Preparing' ? Icons.coffee_maker_outlined : Icons.check_circle_outline,
+                  status == 'Pending'
+                      ? Icons.timer_outlined
+                      : status == 'Preparing'
+                      ? Icons.coffee_maker_outlined
+                      : Icons.check_circle_outline,
                   size: 80,
                   color: Colors.grey.withOpacity(0.3),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Không có đơn hàng nào ${status == 'Pending' ? 'đang chờ' : status == 'Preparing' ? 'đang pha' : 'đã xong'}.',
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 16, fontWeight: FontWeight.w500),
+                  'Không có đơn hàng nào ${status == 'Pending'
+                      ? 'đang chờ'
+                      : status == 'Preparing'
+                      ? 'đang pha'
+                      : 'đã xong'}.',
+                  style: TextStyle(
+                    color: Colors.grey.shade600,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),
@@ -110,7 +128,7 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
           itemCount: queueItems.length,
           itemBuilder: (context, index) {
             final item = queueItems[index];
-            
+
             return Container(
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
@@ -118,8 +136,11 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                 borderRadius: BorderRadius.circular(20),
                 border: Border(
                   left: BorderSide(
-                    color: status == 'Pending' ? Colors.orange : 
-                           status == 'Preparing' ? const Color(0xFF00BFA5) : Colors.blue,
+                    color: status == 'Pending'
+                        ? AppColors.warning
+                        : status == 'Preparing'
+                        ? AppColors.primary
+                        : AppColors.success,
                     width: 6,
                   ),
                 ),
@@ -142,30 +163,43 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                         Row(
                           children: [
                             Icon(
-                              item.tableName == "Đơn Online" ? Icons.language_rounded : Icons.table_bar_outlined, 
-                              size: 18, 
-                              color: item.tableName == "Đơn Online" ? Colors.blue : const Color(0xFF00BFA5)
+                              item.tableName == "Đơn Online"
+                                  ? Icons.language_rounded
+                                  : Icons.table_bar_outlined,
+                              size: 18,
+                              color: item.tableName == "Đơn Online"
+                                  ? AppColors.secondary
+                                  : AppColors.primary,
                             ),
                             const SizedBox(width: 8),
                             Text(
                               item.tableName,
                               style: TextStyle(
-                                fontSize: 18, 
-                                fontWeight: FontWeight.bold, 
-                                color: item.tableName == "Đơn Online" ? Colors.blue : const Color(0xFF333333)
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: item.tableName == "Đơn Online"
+                                    ? Colors.blue
+                                    : const Color(0xFF333333),
                               ),
                             ),
                           ],
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.grey.shade100,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            '${item.order.createdAt.hour}:${item.order.createdAt.minute.toString().padLeft(2, '0')}', 
-                            style: TextStyle(color: Colors.grey.shade700, fontWeight: FontWeight.bold, fontSize: 13),
+                            '${item.order.createdAt.hour}:${item.order.createdAt.minute.toString().padLeft(2, '0')}',
+                            style: TextStyle(
+                              color: Colors.grey.shade700,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ],
@@ -174,7 +208,7 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                       padding: EdgeInsets.symmetric(vertical: 12),
                       child: Divider(height: 1),
                     ),
-                    
+
                     ...item.details.map((detail) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10.0),
@@ -182,23 +216,46 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF00BFA5).withOpacity(0.1),
+                                color: AppColors.primarySoft,
                                 borderRadius: BorderRadius.circular(5),
                               ),
-                              child: Text('${detail.quantity}x', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF00BFA5))),
+                              child: Text(
+                                '${detail.quantity}x',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary,
+                                ),
+                              ),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(detail.productName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                                  if (detail.note != null && detail.note!.isNotEmpty)
+                                  Text(
+                                    detail.productName,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  if (detail.note != null &&
+                                      detail.note!.isNotEmpty)
                                     Padding(
                                       padding: const EdgeInsets.only(top: 2),
-                                      child: Text('Note: ${detail.note}', style: const TextStyle(fontStyle: FontStyle.italic, color: Colors.orange, fontSize: 13)),
+                                      child: Text(
+                                        'Note: ${detail.note}',
+                                        style: const TextStyle(
+                                          fontStyle: FontStyle.italic,
+                                          color: Colors.orange,
+                                          fontSize: 13,
+                                        ),
+                                      ),
                                     ),
                                 ],
                               ),
@@ -207,7 +264,7 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                         ),
                       );
                     }).toList(),
-                    
+
                     if (_canUpdateStatus && status != 'Ready') ...[
                       const SizedBox(height: 12),
                       SizedBox(
@@ -215,18 +272,33 @@ class _OrderQueueScreenState extends State<OrderQueueScreen> {
                         height: 45,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: status == 'Pending' ? const Color(0xFF00BFA5) : const Color(0xFFFF6D00),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            backgroundColor: status == 'Pending'
+                                ? AppColors.primary
+                                : AppColors.secondary,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                             elevation: 0,
                           ),
                           onPressed: () async {
-                            String nextStatus = status == 'Pending' ? 'Preparing' : 'Ready';
-                            await DatabaseHelper.instance.updateOrderStatus(item.order.orderId!, nextStatus);
-                            setState(() {}); 
+                            String nextStatus = status == 'Pending'
+                                ? 'Preparing'
+                                : 'Ready';
+                            await DatabaseHelper.instance.updateOrderStatus(
+                              item.order.orderId!,
+                              nextStatus,
+                            );
+                            setState(() {});
                           },
                           child: Text(
-                            status == 'Pending' ? 'BẮT ĐẦU LÀM' : 'HOÀN THÀNH ĐƠN',
-                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                            status == 'Pending'
+                                ? 'BẮT ĐẦU LÀM'
+                                : 'HOÀN THÀNH ĐƠN',
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),

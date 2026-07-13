@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/beverage_status_screen.dart';
@@ -54,9 +55,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Thanh toán thất bại: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Thanh toán thất bại: $e')));
     } finally {
       if (mounted) setState(() => _paying = false);
     }
@@ -67,8 +68,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Check Out - ${widget.tableName}'),
-        backgroundColor: Colors.green,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
       ),
       body: Padding(
         padding: const EdgeInsets.all(12),
@@ -79,7 +80,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               future: _orderFuture,
               builder: (context, snapshot) {
                 final order = snapshot.data;
-                final total = (order?['TotalAmount'] as num?)?.toDouble() ?? 0.0;
+                final total =
+                    (order?['TotalAmount'] as num?)?.toDouble() ?? 0.0;
                 final status = order?['Status'] as String? ?? 'Unknown';
                 return Card(
                   child: ListTile(
@@ -88,7 +90,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     trailing: Text(
                       '${total.toStringAsFixed(0)} đ',
                       style: const TextStyle(
-                        color: Colors.green,
+                        color: AppColors.success,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -111,7 +113,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   }
                   final items = snapshot.data ?? [];
                   if (items.isEmpty) {
-                    return const Center(child: Text('Không có món trong order.'));
+                    return const Center(
+                      child: Text('Không có món trong order.'),
+                    );
                   }
                   return ListView.builder(
                     itemCount: items.length,
@@ -123,7 +127,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         child: ListTile(
                           title: Text(item['ProductName'] as String),
                           subtitle: Text('Số lượng: $quantity'),
-                          trailing: Text('${(quantity * price).toStringAsFixed(0)} đ'),
+                          trailing: Text(
+                            '${(quantity * price).toStringAsFixed(0)} đ',
+                          ),
                         ),
                       );
                     },
@@ -140,7 +146,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => BeverageStatusScreen(orderId: widget.orderId),
+                          builder: (_) =>
+                              BeverageStatusScreen(orderId: widget.orderId),
                         ),
                       );
                     },
@@ -161,7 +168,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         : const Icon(Icons.payments),
                     label: const Text('Payment Confirmation'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                      backgroundColor: AppColors.success,
                       foregroundColor: Colors.white,
                     ),
                   ),

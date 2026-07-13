@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/view/list_table_screen.dart';
 
 class PaymentConfirmationScreen extends StatelessWidget {
@@ -18,8 +19,8 @@ class PaymentConfirmationScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Payment Confirmation'),
-        backgroundColor: Colors.green,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
       ),
       body: Center(
         child: Padding(
@@ -27,11 +28,18 @@ class PaymentConfirmationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.check_circle, size: 90, color: Colors.green),
+              const Icon(
+                Icons.check_circle_rounded,
+                size: 90,
+                color: AppColors.success,
+              ),
               const SizedBox(height: 14),
               Text(
                 '$tableName đã thanh toán thành công',
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),

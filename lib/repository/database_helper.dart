@@ -23,7 +23,7 @@ class DatabaseHelper {
 
     return openDatabase(
       path,
-      version: 5,
+      version: 6,
       onConfigure: _onConfigure,
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
@@ -43,6 +43,10 @@ class DatabaseHelper {
       await db.execute('DROP TABLE IF EXISTS DiningTables');
       await db.execute('DROP TABLE IF EXISTS Users');
       await _createDB(db, newVersion);
+    }
+
+    if (oldVersion >= 5 && oldVersion < 6) {
+      await _useBundledProductImages(db);
     }
   }
 
@@ -124,10 +128,30 @@ class DatabaseHelper {
 
   Future<void> _seedUsers(Database db) async {
     final users = [
-      {'Username': 'admin', 'Password': '123', 'FullName': 'Quản lý cửa hàng', 'Role': 'Admin'},
-      {'Username': 'waiter1', 'Password': '123', 'FullName': 'Nhân viên phục vụ 1', 'Role': 'Waiter'},
-      {'Username': 'bar1', 'Password': '123', 'FullName': 'Nhân viên pha chế', 'Role': 'Bartender'},
-      {'Username': 'truong', 'Password': '123', 'FullName': 'Khách hàng Trương', 'Role': 'Customer'},
+      {
+        'Username': 'admin',
+        'Password': '123',
+        'FullName': 'Quản lý cửa hàng',
+        'Role': 'Admin',
+      },
+      {
+        'Username': 'waiter1',
+        'Password': '123',
+        'FullName': 'Nhân viên phục vụ 1',
+        'Role': 'Waiter',
+      },
+      {
+        'Username': 'bar1',
+        'Password': '123',
+        'FullName': 'Nhân viên pha chế',
+        'Role': 'Bartender',
+      },
+      {
+        'Username': 'truong',
+        'Password': '123',
+        'FullName': 'Khách hàng Trương',
+        'Role': 'Customer',
+      },
     ];
 
     for (final user in users) {
@@ -154,20 +178,46 @@ class DatabaseHelper {
   Future<void> _seedProducts(Database db) async {
     await db.execute('''
       INSERT INTO Products (ProductName, Category, Price, Description, ImageUrl) VALUES
-      ('Trà Sữa Trân Châu', 'Trà', 40000, 'Trà sữa truyền thống kèm trân châu đen', 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=500&auto=format&fit=crop'),
-      ('Cà phê Sữa', 'Cà phê', 29000, 'Cà phê hòa quyện cùng sữa đặc béo ngậy', 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=500&auto=format&fit=crop'),
-      ('Bạc Xỉu', 'Cà phê', 32000, 'Nhiều sữa ít cà phê, hương vị nhẹ nhàng', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=500&auto=format&fit=crop'),
-      ('Cappuccino', 'Cà phê', 45000, 'Cà phê Ý với lớp bọt sữa mịn màng', 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=500&auto=format&fit=crop'),
-      ('Trà Đào Cam Sả', 'Trà', 39000, 'Trà thanh mát kết hợp đào và hương sả', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=500&auto=format&fit=crop'),
-      ('Bánh Croissant', 'Đồ ăn', 25000, 'Bánh sừng bò thơm nức mùi bơ', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500&auto=format&fit=crop'),
-      ('Hạt Hướng Dương', 'Khác', 15000, 'Món nhâm nhi cùng bạn bè', 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=500&auto=format&fit=crop'),
-      ('Nước Ép Cam', 'Nước ép', 35000, 'Cam nguyên chất giàu Vitamin C', 'https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=500&auto=format&fit=crop')
+      ('Trà Sữa Trân Châu', 'Trà', 40000, 'Trà sữa truyền thống kèm trân châu đen', 'assets/images/products/tra_sua_tran_chau.jpg'),
+      ('Cà phê Sữa', 'Cà phê', 29000, 'Cà phê hòa quyện cùng sữa đặc béo ngậy', 'assets/images/products/ca_phe_sua.jpg'),
+      ('Bạc Xỉu', 'Cà phê', 32000, 'Nhiều sữa ít cà phê, hương vị nhẹ nhàng', 'assets/images/products/bac_xiu.jpg'),
+      ('Cappuccino', 'Cà phê', 45000, 'Cà phê Ý với lớp bọt sữa mịn màng', 'assets/images/products/cappuccino.jpg'),
+      ('Trà Đào Cam Sả', 'Trà', 39000, 'Trà thanh mát kết hợp đào và hương sả', 'assets/images/products/tra_dao_cam_sa.jpg'),
+      ('Bánh Croissant', 'Đồ ăn', 25000, 'Bánh sừng bò thơm nức mùi bơ', 'assets/images/products/banh_croissant.jpg'),
+      ('Hạt Hướng Dương', 'Khác', 15000, 'Món nhâm nhi cùng bạn bè', 'assets/images/products/hat_huong_duong.jpg'),
+      ('Nước Ép Cam', 'Nước ép', 35000, 'Cam nguyên chất giàu Vitamin C', 'assets/images/products/nuoc_ep_cam.jpg')
     ''');
+  }
+
+  Future<void> _useBundledProductImages(Database db) async {
+    const images = {
+      'Trà Sữa Trân Châu': 'assets/images/products/tra_sua_tran_chau.jpg',
+      'Cà phê Sữa': 'assets/images/products/ca_phe_sua.jpg',
+      'Bạc Xỉu': 'assets/images/products/bac_xiu.jpg',
+      'Cappuccino': 'assets/images/products/cappuccino.jpg',
+      'Trà Đào Cam Sả': 'assets/images/products/tra_dao_cam_sa.jpg',
+      'Bánh Croissant': 'assets/images/products/banh_croissant.jpg',
+      'Hạt Hướng Dương': 'assets/images/products/hat_huong_duong.jpg',
+      'Nước Ép Cam': 'assets/images/products/nuoc_ep_cam.jpg',
+    };
+
+    for (final entry in images.entries) {
+      await db.update(
+        'Products',
+        {'ImageUrl': entry.value},
+        where: 'ProductName = ?',
+        whereArgs: [entry.key],
+      );
+    }
   }
 
   Future<User?> login(String username, String password) async {
     final db = await database;
-    final maps = await db.query('Users', where: 'Username = ? AND Password = ?', whereArgs: [username, password]);
+    final maps = await db.query(
+      'Users',
+      where: 'Username = ? AND Password = ?',
+      whereArgs: [username, password],
+    );
     if (maps.isEmpty) return null;
     return User.fromMap(maps.first);
   }
@@ -180,14 +230,24 @@ class DatabaseHelper {
 
   Future<entity.Table?> getTableById(int tableId) async {
     final db = await database;
-    final result = await db.query('DiningTables', where: 'TableID = ?', whereArgs: [tableId], limit: 1);
+    final result = await db.query(
+      'DiningTables',
+      where: 'TableID = ?',
+      whereArgs: [tableId],
+      limit: 1,
+    );
     if (result.isEmpty) return null;
     return entity.Table.fromMap(result.first);
   }
 
   Future<int> updateTableStatus(int tableId, String newStatus) async {
     final db = await database;
-    return db.update('DiningTables', {'Status': newStatus}, where: 'TableID = ?', whereArgs: [tableId]);
+    return db.update(
+      'DiningTables',
+      {'Status': newStatus},
+      where: 'TableID = ?',
+      whereArgs: [tableId],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getAllUsers() async {
@@ -197,7 +257,11 @@ class DatabaseHelper {
 
   Future<Map<String, dynamic>?> getUserById(int userId) async {
     final db = await database;
-    final result = await db.query('Users', where: 'UserID = ?', whereArgs: [userId]);
+    final result = await db.query(
+      'Users',
+      where: 'UserID = ?',
+      whereArgs: [userId],
+    );
     return result.isNotEmpty ? result.first : null;
   }
 
@@ -208,7 +272,12 @@ class DatabaseHelper {
 
   Future<int> updateUserRole(int userId, String newRole) async {
     final db = await database;
-    return db.update('Users', {'Role': newRole}, where: 'UserID = ?', whereArgs: [userId]);
+    return db.update(
+      'Users',
+      {'Role': newRole},
+      where: 'UserID = ?',
+      whereArgs: [userId],
+    );
   }
 
   Future<int> deleteUser(int userId) async {
@@ -223,18 +292,31 @@ class DatabaseHelper {
 
   Future<Map<String, dynamic>?> getProductById(int productId) async {
     final db = await database;
-    final result = await db.query('Products', where: 'ProductID = ?', whereArgs: [productId]);
+    final result = await db.query(
+      'Products',
+      where: 'ProductID = ?',
+      whereArgs: [productId],
+    );
     return result.isNotEmpty ? result.first : null;
   }
 
   Future<int> updateProduct(int productId, Map<String, dynamic> product) async {
     final db = await database;
-    return db.update('Products', product, where: 'ProductID = ?', whereArgs: [productId]);
+    return db.update(
+      'Products',
+      product,
+      where: 'ProductID = ?',
+      whereArgs: [productId],
+    );
   }
 
   Future<int> deleteProduct(int productId) async {
     final db = await database;
-    return db.delete('Products', where: 'ProductID = ?', whereArgs: [productId]);
+    return db.delete(
+      'Products',
+      where: 'ProductID = ?',
+      whereArgs: [productId],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getAllProducts() async {
@@ -242,12 +324,19 @@ class DatabaseHelper {
     return db.query('Products', orderBy: 'ProductName');
   }
 
-  Future<List<Map<String, dynamic>>> getProductsByCategory(String category) async {
+  Future<List<Map<String, dynamic>>> getProductsByCategory(
+    String category,
+  ) async {
     final db = await database;
     return db.query('Products', where: 'Category = ?', whereArgs: [category]);
   }
 
-  Future<int> createOrder({int? tableId, int? waiterId, int? customerId, required List<Map<String, dynamic>> items}) async {
+  Future<int> createOrder({
+    int? tableId,
+    int? waiterId,
+    int? customerId,
+    required List<Map<String, dynamic>> items,
+  }) async {
     final db = await database;
     if (items.isEmpty) throw Exception('Danh sách món đang trống');
     return db.transaction((txn) async {
@@ -258,16 +347,28 @@ class DatabaseHelper {
         total += quantity * price;
       }
       final orderId = await txn.insert('MealOrders', {
-        'TableID': tableId, 'WaiterID': waiterId, 'CustomerID': customerId,
-        'TotalAmount': total, 'Status': 'Pending', 'CreatedAt': DateTime.now().toIso8601String(),
+        'TableID': tableId,
+        'WaiterID': waiterId,
+        'CustomerID': customerId,
+        'TotalAmount': total,
+        'Status': 'Pending',
+        'CreatedAt': DateTime.now().toIso8601String(),
       });
       for (final item in items) {
         await txn.insert('OrderDetails', {
-          'OrderID': orderId, 'ProductID': item['productId'], 'Quantity': item['quantity'], 'Note': item['note'],
+          'OrderID': orderId,
+          'ProductID': item['productId'],
+          'Quantity': item['quantity'],
+          'Note': item['note'],
         });
       }
       if (tableId != null) {
-        await txn.update('DiningTables', {'Status': 'Occupied'}, where: 'TableID = ?', whereArgs: [tableId]);
+        await txn.update(
+          'DiningTables',
+          {'Status': 'Occupied'},
+          where: 'TableID = ?',
+          whereArgs: [tableId],
+        );
       }
       return orderId;
     });
@@ -275,26 +376,39 @@ class DatabaseHelper {
 
   Future<Map<String, dynamic>?> getOrderById(int orderId) async {
     final db = await database;
-    final rows = await db.query('MealOrders', where: 'OrderID = ?', whereArgs: [orderId]);
+    final rows = await db.query(
+      'MealOrders',
+      where: 'OrderID = ?',
+      whereArgs: [orderId],
+    );
     return rows.isEmpty ? null : rows.first;
   }
 
   Future<Map<String, dynamic>?> getActiveOrderByTable(int tableId) async {
     final db = await database;
-    final rows = await db.query('MealOrders', where: "TableID = ? AND Status IN ('Pending', 'Preparing', 'Ready')", whereArgs: [tableId], orderBy: 'OrderID DESC', limit: 1);
+    final rows = await db.query(
+      'MealOrders',
+      where: "TableID = ? AND Status IN ('Pending', 'Preparing', 'Ready')",
+      whereArgs: [tableId],
+      orderBy: 'OrderID DESC',
+      limit: 1,
+    );
     if (rows.isEmpty) return null;
     return rows.first;
   }
 
   Future<List<Map<String, dynamic>>> getOrderItems(int orderId) async {
     final db = await database;
-    return db.rawQuery('''
+    return db.rawQuery(
+      '''
       SELECT d.OrderDetailID, d.Quantity, d.Note, p.ProductName, p.Price
       FROM OrderDetails d
       JOIN Products p ON d.ProductID = p.ProductID
       WHERE d.OrderID = ?
       ORDER BY d.OrderDetailID
-    ''', [orderId]);
+    ''',
+      [orderId],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getServingItemsByTable(int tableId) async {
@@ -311,42 +425,75 @@ class DatabaseHelper {
   Future<void> completePayment(int orderId) async {
     final db = await database;
     await db.transaction((txn) async {
-      final orderRows = await txn.query('MealOrders', where: 'OrderID = ?', whereArgs: [orderId]);
+      final orderRows = await txn.query(
+        'MealOrders',
+        where: 'OrderID = ?',
+        whereArgs: [orderId],
+      );
       if (orderRows.isEmpty) return;
       final tableId = orderRows.first['TableID'] as int?;
-      await txn.update('MealOrders', {'Status': 'Paid'}, where: 'OrderID = ?', whereArgs: [orderId]);
+      await txn.update(
+        'MealOrders',
+        {'Status': 'Paid'},
+        where: 'OrderID = ?',
+        whereArgs: [orderId],
+      );
       if (tableId != null) {
-        await txn.update('DiningTables', {'Status': 'Empty'}, where: 'TableID = ?', whereArgs: [tableId]);
+        await txn.update(
+          'DiningTables',
+          {'Status': 'Empty'},
+          where: 'TableID = ?',
+          whereArgs: [tableId],
+        );
       }
     });
   }
 
   Future<List<OrderQueueItem>> getOrderQueueByStatus(String status) async {
     final db = await database;
-    final orderMaps = await db.rawQuery('''
+    final orderMaps = await db.rawQuery(
+      '''
       SELECT m.*, t.TableName FROM MealOrders m
       LEFT JOIN DiningTables t ON m.TableID = t.TableID
       WHERE m.Status = ? ORDER BY m.CreatedAt ASC
-    ''', [status]);
+    ''',
+      [status],
+    );
     final queueItems = <OrderQueueItem>[];
     for (final orderMap in orderMaps) {
       final order = Order.fromMap(orderMap);
       final tableName = orderMap['TableName'] as String? ?? "Đơn Online";
-      final detailMaps = await db.rawQuery('''
+      final detailMaps = await db.rawQuery(
+        '''
         SELECT d.Quantity, d.Note, p.ProductName FROM OrderDetails d
         JOIN Products p ON d.ProductID = p.ProductID WHERE d.OrderID = ?
-      ''', [order.orderId]);
-      final details = detailMaps.map((d) => OrderDetailItem(
-        quantity: d['Quantity'] as int, productName: d['ProductName'] as String, note: d['Note'] as String?,
-      )).toList();
-      queueItems.add(OrderQueueItem(order: order, tableName: tableName, details: details));
+      ''',
+        [order.orderId],
+      );
+      final details = detailMaps
+          .map(
+            (d) => OrderDetailItem(
+              quantity: d['Quantity'] as int,
+              productName: d['ProductName'] as String,
+              note: d['Note'] as String?,
+            ),
+          )
+          .toList();
+      queueItems.add(
+        OrderQueueItem(order: order, tableName: tableName, details: details),
+      );
     }
     return queueItems;
   }
 
   Future<int> updateOrderStatus(int orderId, String newStatus) async {
     final db = await database;
-    return db.update('MealOrders', {'Status': newStatus}, where: 'OrderID = ?', whereArgs: [orderId]);
+    return db.update(
+      'MealOrders',
+      {'Status': newStatus},
+      where: 'OrderID = ?',
+      whereArgs: [orderId],
+    );
   }
 
   Future<Map<String, dynamic>> getGeneralReport() async {
@@ -355,7 +502,9 @@ class DatabaseHelper {
       SELECT COUNT(OrderID) AS TotalOrders, COALESCE(SUM(TotalAmount), 0) AS TotalRevenue
       FROM MealOrders WHERE Status IN ('Ready', 'Paid')
     ''');
-    return result.isEmpty ? {'TotalOrders': 0, 'TotalRevenue': 0.0} : result.first;
+    return result.isEmpty
+        ? {'TotalOrders': 0, 'TotalRevenue': 0.0}
+        : result.first;
   }
 
   Future<List<Map<String, dynamic>>> getProductUsageReport() async {
@@ -370,6 +519,11 @@ class DatabaseHelper {
 
   Future<List<Map<String, dynamic>>> getOrdersByCustomer(int customerId) async {
     final db = await database;
-    return db.query('MealOrders', where: 'CustomerID = ?', whereArgs: [customerId], orderBy: 'CreatedAt DESC');
+    return db.query(
+      'MealOrders',
+      where: 'CustomerID = ?',
+      whereArgs: [customerId],
+      orderBy: 'CreatedAt DESC',
+    );
   }
 }

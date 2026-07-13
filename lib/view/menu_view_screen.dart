@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/entity/product.dart';
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/order_screen.dart';
@@ -22,7 +23,14 @@ class MenuViewScreen extends StatefulWidget {
 }
 
 class _MenuViewScreenState extends State<MenuViewScreen> {
-  final List<String> categories = ['Tất cả', 'Trà', 'Nước ép', 'Cà phê', 'Đồ ăn', 'Khác'];
+  final List<String> categories = [
+    'Tất cả',
+    'Trà',
+    'Nước ép',
+    'Cà phê',
+    'Đồ ăn',
+    'Khác',
+  ];
   String searchQueries = "";
   final Map<int, Map<String, dynamic>> _cart = {};
 
@@ -67,9 +75,9 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
 
   void _goToOrderScreen() {
     if (_cart.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bạn chưa chọn món nào.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Bạn chưa chọn món nào.')));
       return;
     }
 
@@ -87,6 +95,31 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
     );
   }
 
+  Widget _buildProductImage(Product product) {
+    final imageUrl = product.imageUrl;
+    final fallback = Icon(
+      Icons.local_drink_rounded,
+      size: 50,
+      color: AppColors.primary.withValues(alpha: 0.5),
+    );
+
+    if (imageUrl == null || imageUrl.isEmpty) return fallback;
+
+    if (imageUrl.startsWith('assets/')) {
+      return Image.asset(
+        imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
+
+    return Image.network(
+      imageUrl,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => fallback,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -94,13 +127,13 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('Beverage Menu - ${widget.tableName}'),
-          backgroundColor: const Color(0xFF00BFA5),
-          foregroundColor: Colors.white,
+          backgroundColor: AppColors.background,
+          foregroundColor: AppColors.text,
           bottom: TabBar(
             isScrollable: true,
-            indicatorColor: Colors.white,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white70,
+            indicatorColor: AppColors.primary,
+            labelColor: AppColors.primary,
+            unselectedLabelColor: AppColors.muted,
             tabs: categories.map((cat) => Tab(text: cat)).toList(),
           ),
         ),
@@ -135,7 +168,7 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _goToOrderScreen,
-          backgroundColor: const Color(0xFFFF6D00),
+          backgroundColor: AppColors.secondary,
           foregroundColor: Colors.white,
           icon: const Icon(Icons.receipt_long),
           label: Text('Order ($_totalItems)'),
@@ -186,7 +219,10 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10),
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.04),
+                    blurRadius: 10,
+                  ),
                 ],
               ),
               child: Column(
@@ -196,17 +232,12 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
                     child: Container(
                       width: double.infinity,
                       decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(20),
+                        ),
                       ),
                       clipBehavior: Clip.antiAlias,
-                      child: product.imageUrl != null && product.imageUrl!.isNotEmpty
-                          ? Image.network(
-                              product.imageUrl!,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) => 
-                                  Icon(Icons.local_drink_rounded, size: 50, color: const Color(0xFF00BFA5).withOpacity(0.5)),
-                            )
-                          : Icon(Icons.local_drink_rounded, size: 50, color: const Color(0xFF00BFA5).withOpacity(0.5)),
+                      child: _buildProductImage(product),
                     ),
                   ),
                   Padding(
@@ -216,14 +247,20 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
                       children: [
                         Text(
                           product.productName,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 4),
                         Text(
                           '${product.price.toStringAsFixed(0)} đ',
-                          style: const TextStyle(color: Color(0xFF00BFA5), fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         Row(
@@ -233,17 +270,34 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
                               onTap: () => _removeFromCart(product),
                               child: Container(
                                 padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(border: Border.all(color: Colors.grey.shade300), shape: BoxShape.circle),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                  ),
+                                  shape: BoxShape.circle,
+                                ),
                                 child: const Icon(Icons.remove, size: 16),
                               ),
                             ),
-                            Text('$quantity', style: const TextStyle(fontWeight: FontWeight.bold)),
+                            Text(
+                              '$quantity',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             GestureDetector(
                               onTap: () => _addToCart(product),
                               child: Container(
                                 padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(color: const Color(0xFF00BFA5), shape: BoxShape.circle),
-                                child: const Icon(Icons.add, size: 16, color: Colors.white),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.primary,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.add,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ],

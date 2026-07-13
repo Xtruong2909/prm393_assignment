@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/customer_home_screen.dart';
 import 'package:project/view/list_table_screen.dart';
@@ -41,8 +42,8 @@ class _OrderScreenState extends State<OrderScreen> {
   Future<void> _confirmOrder() async {
     setState(() => _isSubmitting = true);
     try {
-      final customerId = AuthSession.currentUser?.role == 'Customer' 
-          ? AuthSession.currentUser?.userId 
+      final customerId = AuthSession.currentUser?.role == 'Customer'
+          ? AuthSession.currentUser?.userId
           : null;
 
       final orderId = await DatabaseHelper.instance.createOrder(
@@ -54,7 +55,9 @@ class _OrderScreenState extends State<OrderScreen> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Đã tạo order #$orderId cho ${widget.tableName}')),
+        SnackBar(
+          content: Text('Đã tạo order #$orderId cho ${widget.tableName}'),
+        ),
       );
 
       if (AuthSession.currentUser?.role == 'Customer') {
@@ -75,9 +78,9 @@ class _OrderScreenState extends State<OrderScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Không thể tạo order: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Không thể tạo order: $e')));
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
@@ -90,8 +93,8 @@ class _OrderScreenState extends State<OrderScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Order - ${widget.tableName}'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
       ),
       body: Column(
         children: [
@@ -110,7 +113,7 @@ class _OrderScreenState extends State<OrderScreen> {
                     trailing: Text(
                       '${(qty * price).toStringAsFixed(0)} đ',
                       style: const TextStyle(
-                        color: Colors.green,
+                        color: AppColors.success,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -131,7 +134,10 @@ class _OrderScreenState extends State<OrderScreen> {
               children: [
                 Text(
                   'Tổng: ${_total.toStringAsFixed(0)} đ',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 ElevatedButton.icon(
                   onPressed: _isSubmitting ? null : _confirmOrder,
@@ -144,7 +150,7 @@ class _OrderScreenState extends State<OrderScreen> {
                       : const Icon(Icons.check),
                   label: const Text('Xác nhận Order'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blue,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                   ),
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/database_helper.dart';
 
 class BeverageStatusScreen extends StatefulWidget {
@@ -30,8 +31,8 @@ class _BeverageStatusScreenState extends State<BeverageStatusScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('View Beverage Status'),
-        backgroundColor: Colors.brown,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
       ),
       body: FutureBuilder<String>(
         future: _statusFuture,
@@ -48,7 +49,10 @@ class _BeverageStatusScreenState extends State<BeverageStatusScreen> {
               children: [
                 Text(
                   'Order #${widget.orderId}',
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -96,7 +100,7 @@ class _BeverageStatusScreenState extends State<BeverageStatusScreen> {
       contentPadding: EdgeInsets.zero,
       leading: Icon(
         done ? Icons.check_circle : Icons.radio_button_unchecked,
-        color: done ? Colors.green : Colors.grey,
+        color: done ? AppColors.success : AppColors.border,
       ),
       title: Text(step),
     );
@@ -105,13 +109,13 @@ class _BeverageStatusScreenState extends State<BeverageStatusScreen> {
   Color _statusColor(String status) {
     switch (status) {
       case 'Pending':
-        return Colors.orange;
+        return AppColors.warning;
       case 'Preparing':
-        return Colors.blue;
+        return AppColors.primary;
       case 'Ready':
-        return Colors.green;
+        return AppColors.success;
       case 'Paid':
-        return Colors.teal;
+        return AppColors.secondary;
       default:
         return Colors.grey;
     }

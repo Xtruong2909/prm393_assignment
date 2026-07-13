@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/user_detail_screen.dart';
@@ -70,11 +71,14 @@ class _UserListScreenState extends State<UserListScreen> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Staff Directory', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF00BFA5),
-        foregroundColor: Colors.white,
+        title: const Text(
+          'Staff Directory',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
         elevation: 0,
       ),
       body: FutureBuilder<List<Map<String, dynamic>>>(
@@ -104,29 +108,47 @@ class _UserListScreenState extends State<UserListScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(15),
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 10, offset: const Offset(0, 4)),
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.03),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
                   ],
                 ),
                 child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   leading: CircleAvatar(
                     radius: 25,
-                    backgroundColor: _getRoleColor(user['Role']).withOpacity(0.1),
+                    backgroundColor: _getRoleColor(
+                      user['Role'],
+                    ).withOpacity(0.1),
                     child: Text(
                       user['FullName'][0],
-                      style: TextStyle(color: _getRoleColor(user['Role']), fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        color: _getRoleColor(user['Role']),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   title: Text(
                     user['FullName'],
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                   ),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: _getRoleColor(user['Role']).withOpacity(0.1),
                             borderRadius: BorderRadius.circular(6),
@@ -143,7 +165,10 @@ class _UserListScreenState extends State<UserListScreen> {
                         const SizedBox(width: 8),
                         Text(
                           '@${user['Username']}',
-                          style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                          style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 12,
+                          ),
                         ),
                       ],
                     ),
@@ -154,25 +179,27 @@ class _UserListScreenState extends State<UserListScreen> {
                       PopupMenuItem(
                         child: const Text('Xem/Sửa'),
                         onTap: () {
-                          Future.delayed(
-                            Duration.zero,
-                            () {
-                              Navigator.of(context)
-                                  .push(MaterialPageRoute(
-                                builder: (context) => UserDetailScreen(
-                                  userId: user['UserID'],
-                                  onUserUpdated: _loadUsers,
-                                ),
-                              ))
-                                  .then((_) {
-                                _loadUsers();
-                              });
-                            },
-                          );
+                          Future.delayed(Duration.zero, () {
+                            Navigator.of(context)
+                                .push(
+                                  MaterialPageRoute(
+                                    builder: (context) => UserDetailScreen(
+                                      userId: user['UserID'],
+                                      onUserUpdated: _loadUsers,
+                                    ),
+                                  ),
+                                )
+                                .then((_) {
+                                  _loadUsers();
+                                });
+                          });
                         },
                       ),
                       PopupMenuItem(
-                        child: const Text('Xóa', style: TextStyle(color: Colors.red)),
+                        child: const Text(
+                          'Xóa',
+                          style: TextStyle(color: Colors.red),
+                        ),
                         onTap: () {
                           _deleteUser(user['UserID']);
                         },
@@ -191,9 +218,9 @@ class _UserListScreenState extends State<UserListScreen> {
   Color _getRoleColor(String role) {
     switch (role) {
       case 'Admin':
-        return Colors.red;
+        return AppColors.danger;
       case 'Waiter':
-        return Colors.blue;
+        return AppColors.primary;
       case 'Bartender':
         return Colors.purple;
       default:

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:project/repository/auth_session.dart';
+import 'package:project/view/app_theme.dart';
+import 'package:project/view/customer_orders_screen.dart';
 import 'package:project/view/login_screen.dart';
 import 'package:project/view/menu_view_screen.dart';
-import 'package:project/view/customer_orders_screen.dart';
-import 'package:project/repository/database_helper.dart';
 
 class CustomerHomeScreen extends StatelessWidget {
   const CustomerHomeScreen({super.key});
@@ -12,128 +12,333 @@ class CustomerHomeScreen extends StatelessWidget {
     AuthSession.clear();
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const LoginScreen()),
-      (route) => false,
+      (_) => false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final user = AuthSession.currentUser!;
-    
-    return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        title: const Text("Beverage Online", style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF00BFA5),
-        elevation: 0,
-        actions: [
-          IconButton(onPressed: () => _logout(context), icon: const Icon(Icons.logout_rounded))
-        ],
-      ),
-      body: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Color(0xFF00BFA5),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 30,
-                  backgroundColor: Colors.white, 
-                  child: Text(user.fullName[0], style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF00BFA5)))
-                ),
-                const SizedBox(width: 15),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text("Xin chào,", style: TextStyle(color: Colors.white70, fontSize: 16)),
-                    Text(user.fullName, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-                  ],
-                )
-              ],
-            ),
-          ),
-          const SizedBox(height: 30),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child: Text("Hôm nay bạn muốn gì?", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          ),
-          const SizedBox(height: 20),
-          Expanded(
-            child: GridView.count(
-              padding: const EdgeInsets.all(20),
-              crossAxisCount: 2,
-              mainAxisSpacing: 20,
-              crossAxisSpacing: 20,
-              children: [
-                _buildMenuCard(
-                  context,
-                  "ĐẶT MÓN",
-                  Icons.shopping_bag_rounded,
-                  const Color(0xFF00BFA5),
-                  () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MenuViewScreen(
-                      tableId: null,
-                      tableName: "Đơn Online",
-                      waiterId: null,
-                      waiterName: "Online Customer",
-                    )));
-                  },
-                ),
-                _buildMenuCard(
-                  context,
-                  "LỊCH SỬ ĐƠN",
-                  Icons.history_rounded,
-                  const Color(0xFFFF6D00),
-                  () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerOrdersScreen()));
-                  },
-                ),
-              ],
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(30.0),
-            child: Text("Đơn hàng của bạn sẽ được gửi trực tiếp đến quầy pha chế.", 
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.grey)),
-          )
-        ],
-      ),
-    );
-  }
+    final firstName = user.fullName.trim().split(' ').last;
 
-  Widget _buildMenuCard(BuildContext context, String title, IconData icon, Color color, VoidCallback onTap) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(30),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(color: color.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 5))
-          ]
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                shape: BoxShape.circle,
+    return Scaffold(
+      body: SafeArea(
+        child: CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                12,
+                AppSpacing.page,
+                32,
               ),
-              child: Icon(icon, size: 40, color: color),
+              sliver: SliverList.list(
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.local_cafe_rounded,
+                          color: Colors.white,
+                          size: 23,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'MỘC',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.4,
+                              ),
+                            ),
+                            Text(
+                              'Beverage & more',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton.filledTonal(
+                        tooltip: 'Đăng xuất',
+                        onPressed: () => _logout(context),
+                        icon: const Icon(Icons.logout_rounded),
+                        style: IconButton.styleFrom(
+                          backgroundColor: AppColors.surface,
+                          foregroundColor: AppColors.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 28),
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF28133F), Color(0xFF6D32C5)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(28),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x337C3AED),
+                          blurRadius: 24,
+                          offset: Offset(0, 12),
+                        ),
+                      ],
+                    ),
+                    child: Stack(
+                      children: [
+                        const Positioned(
+                          right: -18,
+                          top: -34,
+                          child: Icon(
+                            Icons.local_cafe_rounded,
+                            size: 150,
+                            color: Color(0x18FFFFFF),
+                          ),
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 25,
+                                  backgroundColor: Colors.white,
+                                  child: Text(
+                                    user.fullName.isEmpty
+                                        ? '?'
+                                        : user.fullName[0].toUpperCase(),
+                                    style: const TextStyle(
+                                      color: AppColors.primary,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 13),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Chào bạn,',
+                                        style: TextStyle(
+                                          color: Color(0xFFCFC2DE),
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                      Text(
+                                        user.fullName,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 17,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 28),
+                            Text(
+                              '$firstName ơi, hôm nay\nbạn uống gì?',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 27,
+                                height: 1.18,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -.5,
+                              ),
+                            ),
+                            const SizedBox(height: 9),
+                            const Text(
+                              'Chọn món yêu thích, quầy pha chế lo phần còn lại.',
+                              style: TextStyle(
+                                color: Color(0xFFDCD2E8),
+                                fontSize: 13,
+                                height: 1.4,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Khám phá',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const Text(
+                        '2 tiện ích',
+                        style: TextStyle(color: AppColors.muted, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 15),
+                  _ActionCard(
+                    title: 'Đặt món ngay',
+                    subtitle: 'Khám phá menu và gọi món',
+                    icon: Icons.ramen_dining_rounded,
+                    color: AppColors.primary,
+                    softColor: AppColors.primarySoft,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const MenuViewScreen(
+                          tableId: null,
+                          tableName: 'Đơn Online',
+                          waiterId: null,
+                          waiterName: 'Online Customer',
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 13),
+                  _ActionCard(
+                    title: 'Đơn hàng của tôi',
+                    subtitle: 'Theo dõi tiến độ và lịch sử',
+                    icon: Icons.receipt_long_rounded,
+                    color: AppColors.secondary,
+                    softColor: AppColors.secondarySoft,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const CustomerOrdersScreen(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceAlt,
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    child: const Row(
+                      children: [
+                        Icon(Icons.bolt_rounded, color: AppColors.warning),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Đơn online được gửi thẳng đến quầy pha chế.',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.muted,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 14)),
           ],
         ),
       ),
     );
   }
+}
+
+class _ActionCard extends StatelessWidget {
+  const _ActionCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.softColor,
+    required this.onTap,
+  });
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+  final Color softColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.surface,
+    borderRadius: BorderRadius.circular(22),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.border),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                color: softColor,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Icon(icon, color: color, size: 28),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      color: AppColors.muted,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: AppColors.surfaceAlt,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.arrow_forward_rounded,
+                size: 18,
+                color: AppColors.text,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

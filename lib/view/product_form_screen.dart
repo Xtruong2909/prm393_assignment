@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
 
 class ProductFormScreen extends StatefulWidget {
   final Map<String, dynamic>? product;
 
-  const ProductFormScreen({
-    super.key,
-    this.product,
-  });
+  const ProductFormScreen({super.key, this.product});
 
   @override
   State<ProductFormScreen> createState() => _ProductFormScreenState();
@@ -58,9 +56,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     }
 
     if (_priceController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Vui lòng nhập giá')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Vui lòng nhập giá')));
       return;
     }
 
@@ -71,15 +69,12 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
 
       if (widget.product != null) {
         // Update product
-        await _dbHelper.updateProduct(
-          widget.product!['ProductID'],
-          {
-            'ProductName': _nameController.text,
-            'Category': _selectedCategory,
-            'Price': price,
-            'Description': _descriptionController.text,
-          },
-        );
+        await _dbHelper.updateProduct(widget.product!['ProductID'], {
+          'ProductName': _nameController.text,
+          'Category': _selectedCategory,
+          'Price': price,
+          'Description': _descriptionController.text,
+        });
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Cập nhật sản phẩm thành công')),
@@ -105,9 +100,9 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Lỗi: $e')));
       }
     } finally {
       if (mounted) {
@@ -129,10 +124,8 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.product != null ? 'Sửa sản phẩm' : 'Thêm sản phẩm',
-        ),
-        backgroundColor: Colors.green,
+        title: Text(widget.product != null ? 'Sửa sản phẩm' : 'Thêm sản phẩm'),
+        backgroundColor: AppColors.background,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -226,7 +219,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                   Expanded(
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
+                        backgroundColor: AppColors.primary,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
                       onPressed: _isLoading ? null : _saveProduct,
@@ -234,9 +227,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                           ? const SizedBox(
                               height: 20,
                               width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(
                               widget.product != null ? 'Cập nhật' : 'Thêm',
@@ -257,10 +248,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
                       onPressed: () => Navigator.of(context).pop(),
                       child: const Text(
                         'Hủy',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                        ),
+                        style: TextStyle(color: Colors.white, fontSize: 16),
                       ),
                     ),
                   ),

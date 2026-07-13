@@ -4,6 +4,7 @@ import 'package:project/entity/table.dart' as entity;
 import 'package:project/repository/auth_session.dart';
 import 'package:project/view/login_screen.dart';
 import 'package:project/view/table_detail_screen.dart';
+import 'package:project/view/app_theme.dart';
 
 class TableListScreen extends StatefulWidget {
   final int waiterId;
@@ -15,7 +16,7 @@ class TableListScreen extends StatefulWidget {
     required this.waiterName,
   });
 
-  @override  
+  @override
   _TableListScreenState createState() => _TableListScreenState();
 }
 
@@ -25,13 +26,24 @@ class _TableListScreenState extends State<TableListScreen> {
   Color _getStatusColor(String status) {
     switch (status) {
       case 'Occupied':
-        return Colors.redAccent;
+        return AppColors.danger;
       case 'Reserved':
-        return Colors.orangeAccent;
+        return AppColors.warning;
       case 'Empty':
-        return const Color(0xFF00BFA5); // Match Beverage theme
+        return AppColors.success;
       default:
         return Colors.grey;
+    }
+  }
+
+  String _getStatusLabel(String status) {
+    switch (status) {
+      case 'Occupied':
+        return 'Đang dùng';
+      case 'Reserved':
+        return 'Đã đặt';
+      default:
+        return 'Bàn trống';
     }
   }
 
@@ -42,7 +54,10 @@ class _TableListScreenState extends State<TableListScreen> {
         title: Text('Dọn bàn $tableName?'),
         content: const Text('Xác nhận đặt trạng thái bàn về "Trống"?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Hủy'),
+          ),
           ElevatedButton(
             onPressed: () async {
               await DatabaseHelper.instance.updateTableStatus(tableId, 'Empty');
@@ -74,7 +89,6 @@ class _TableListScreenState extends State<TableListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Sơ đồ bàn Quán Nước"),
-        backgroundColor: const Color(0xFF00BFA5),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -93,10 +107,16 @@ class _TableListScreenState extends State<TableListScreen> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             child: Row(
-              children: ['Tất cả', 'Empty', 'Occupied', 'Reserved'].map((status) {
-                String label = status == 'Empty' ? 'Trống' : 
-                              status == 'Occupied' ? 'Đang dùng' : 
-                              status == 'Reserved' ? 'Đã đặt' : 'Tất cả';
+              children: ['Tất cả', 'Empty', 'Occupied', 'Reserved'].map((
+                status,
+              ) {
+                String label = status == 'Empty'
+                    ? 'Trống'
+                    : status == 'Occupied'
+                    ? 'Đang dùng'
+                    : status == 'Reserved'
+                    ? 'Đã đặt'
+                    : 'Tất cả';
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
@@ -107,8 +127,8 @@ class _TableListScreenState extends State<TableListScreen> {
                         _filterStatus = status;
                       });
                     },
-                    selectedColor: const Color(0xFF00BFA5).withOpacity(0.3),
-                    checkmarkColor: const Color(0xFF00BFA5),
+                    selectedColor: AppColors.primarySoft,
+                    checkmarkColor: AppColors.primary,
                   ),
                 );
               }).toList(),
@@ -126,11 +146,18 @@ class _TableListScreenState extends State<TableListScreen> {
                 }
 
                 final allTables = snapshot.data!;
-                final tables = allTables.where((t) => 
-                  _filterStatus == 'Tất cả' || t.status == _filterStatus).toList();
+                final tables = allTables
+                    .where(
+                      (t) =>
+                          _filterStatus == 'Tất cả' ||
+                          t.status == _filterStatus,
+                    )
+                    .toList();
 
                 if (tables.isEmpty) {
-                  return const Center(child: Text("Không có bàn nào ở trạng thái này."));
+                  return const Center(
+                    child: Text("Không có bàn nào ở trạng thái này."),
+                  );
                 }
 
                 return GridView.builder(
@@ -144,52 +171,109 @@ class _TableListScreenState extends State<TableListScreen> {
                   itemCount: tables.length,
                   itemBuilder: (context, index) {
                     final table = tables[index];
-                    return InkWell(
-                      onTap: () async {
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => TableDetailScreen(
-                              table: table,
-                              waiterId: widget.waiterId,
-                              waiterName: widget.waiterName,
-                            ),
-                          ),
-                        );
-                        setState(() {});
-                      },
-                      onLongPress: () => _confirmQuickClear(table.tableId!, table.tableName),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: _getStatusColor(table.status),
-                          borderRadius: BorderRadius.circular(15),
-                          boxShadow: const [
-                            BoxShadow(color: Colors.black12, blurRadius: 4),
-                          ],
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.table_restaurant,
-                              color: Colors.white,
-                              size: 40,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              table.tableName,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
+                    final statusColor = _getStatusColor(table.status);
+                    return Material(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(18),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => TableDetailScreen(
+                                table: table,
+                                waiterId: widget.waiterId,
+                                waiterName: widget.waiterName,
                               ),
                             ),
-                            Text(
-                              table.status == 'Empty' ? 'Bàn trống' : 
-                              table.status == 'Occupied' ? 'Đang dùng' : 'Đã đặt',
-                              style: const TextStyle(color: Colors.white70),
+                          );
+                          setState(() {});
+                        },
+                        onLongPress: () =>
+                            _confirmQuickClear(table.tableId!, table.tableName),
+                        child: Ink(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: const AssetImage(
+                                'assets/images/tables/cafe_table_background.jpg',
+                              ),
+                              fit: BoxFit.cover,
+                              colorFilter: ColorFilter.mode(
+                                Colors.black.withValues(alpha: 0.48),
+                                BlendMode.darken,
+                              ),
                             ),
-                          ],
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: statusColor, width: 2),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(
+                                          alpha: 0.9,
+                                        ),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Icon(
+                                        Icons.table_restaurant_rounded,
+                                        color: statusColor,
+                                        size: 24,
+                                      ),
+                                    ),
+                                    const Icon(
+                                      Icons.arrow_outward_rounded,
+                                      color: Colors.white,
+                                      size: 20,
+                                    ),
+                                  ],
+                                ),
+                                const Spacer(),
+                                Text(
+                                  table.tableName,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w800,
+                                    shadows: [
+                                      Shadow(
+                                        color: Colors.black54,
+                                        blurRadius: 6,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 7),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: statusColor,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: Text(
+                                    _getStatusLabel(table.status),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     );

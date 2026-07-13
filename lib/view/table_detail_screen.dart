@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/entity/table.dart' as entity;
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/menu_view_screen.dart';
@@ -40,8 +41,11 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
     setState(() {
       currentStatus = newStatus;
     });
-    String vietStatus = newStatus == 'Reserved' ? 'Đã đặt' : 
-                       newStatus == 'Occupied' ? 'Đang dùng' : 'Trống';
+    String vietStatus = newStatus == 'Reserved'
+        ? 'Đã đặt'
+        : newStatus == 'Occupied'
+        ? 'Đang dùng'
+        : 'Trống';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text("Đã chuyển ${widget.table.tableName} sang $vietStatus"),
@@ -50,7 +54,9 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
   }
 
   Future<void> _reloadStatusFromDb() async {
-    final latest = await DatabaseHelper.instance.getTableById(widget.table.tableId!);
+    final latest = await DatabaseHelper.instance.getTableById(
+      widget.table.tableId!,
+    );
     if (!mounted || latest == null) return;
     setState(() {
       currentStatus = latest.status;
@@ -97,17 +103,26 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    String vietStatus = currentStatus == 'Reserved' ? 'Đã đặt' : 
-                       currentStatus == 'Occupied' ? 'Đang dùng' : 'Bàn trống';
-    Color statusColor = currentStatus == 'Empty' ? const Color(0xFF00BFA5) : 
-                       currentStatus == 'Occupied' ? Colors.redAccent : Colors.orangeAccent;
+    String vietStatus = currentStatus == 'Reserved'
+        ? 'Đã đặt'
+        : currentStatus == 'Occupied'
+        ? 'Đang dùng'
+        : 'Bàn trống';
+    Color statusColor = currentStatus == 'Empty'
+        ? AppColors.success
+        : currentStatus == 'Occupied'
+        ? AppColors.danger
+        : AppColors.warning;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text("Chi tiết ${widget.table.tableName}", style: const TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF00BFA5),
-        foregroundColor: Colors.white,
+        title: Text(
+          "Chi tiết ${widget.table.tableName}",
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.text,
         elevation: 0,
       ),
       body: Column(
@@ -119,7 +134,11 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4)),
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
               ],
             ),
             child: Column(
@@ -130,7 +149,11 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
                     color: statusColor.withOpacity(0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.info_outline_rounded, size: 40, color: statusColor),
+                  child: Icon(
+                    Icons.info_outline_rounded,
+                    size: 40,
+                    color: statusColor,
+                  ),
                 ),
                 const SizedBox(height: 15),
                 const Text(
@@ -163,7 +186,7 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
                 _buildActionButton(
                   icon: Icons.local_drink_rounded,
                   label: "Chọn món nước (Menu)",
-                  color: const Color(0xFF00BFA5),
+                  color: AppColors.primary,
                   onTap: () async {
                     await Navigator.push(
                       context,
@@ -213,21 +236,19 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
                       ),
                     )
                   else
-                    ..._servingItems.map(
-                      (item) {
-                        final quantity = item['Quantity'] as int;
-                        final price = (item['Price'] as num).toDouble();
-                        return Card(
-                          child: ListTile(
-                            title: Text(item['ProductName'] as String),
-                            subtitle: Text('Số lượng: $quantity'),
-                            trailing: Text(
-                              '${(quantity * price).toStringAsFixed(0)} đ',
-                            ),
+                    ..._servingItems.map((item) {
+                      final quantity = item['Quantity'] as int;
+                      final price = (item['Price'] as num).toDouble();
+                      return Card(
+                        child: ListTile(
+                          title: Text(item['ProductName'] as String),
+                          subtitle: Text('Số lượng: $quantity'),
+                          trailing: Text(
+                            '${(quantity * price).toStringAsFixed(0)} đ',
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    }),
                   const SizedBox(height: 8),
                   SizedBox(
                     width: double.infinity,
@@ -236,7 +257,7 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
                       icon: const Icon(Icons.payments),
                       label: const Text('Thanh toán'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
+                        backgroundColor: AppColors.success,
                         foregroundColor: Colors.white,
                       ),
                     ),

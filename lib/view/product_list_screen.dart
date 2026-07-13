@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
 import 'package:project/view/product_form_screen.dart';
@@ -62,12 +63,38 @@ class _ProductListScreenState extends State<ProductListScreen> {
 
   void _navigateToForm({Map<String, dynamic>? product}) {
     Navigator.of(context)
-        .push(MaterialPageRoute(
-          builder: (context) => ProductFormScreen(product: product),
-        ))
+        .push(
+          MaterialPageRoute(
+            builder: (context) => ProductFormScreen(product: product),
+          ),
+        )
         .then((_) {
           _loadProducts();
         });
+  }
+
+  Widget _buildProductImage(Map<String, dynamic> product) {
+    final imageUrl = product['ImageUrl']?.toString() ?? '';
+    final fallback = Icon(
+      _getCategoryIcon(product['Category']),
+      color: _getCategoryColor(product['Category']),
+    );
+
+    if (imageUrl.isEmpty) return fallback;
+
+    if (imageUrl.startsWith('assets/')) {
+      return Image.asset(
+        imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
+
+    return Image.network(
+      imageUrl,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => fallback,
+    );
   }
 
   @override
@@ -84,20 +111,24 @@ class _ProductListScreenState extends State<ProductListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: TextField(
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             hintText: 'Tìm món nước...',
-            hintStyle: TextStyle(color: Colors.white70),
+            hintStyle: const TextStyle(color: AppColors.muted),
             border: InputBorder.none,
-            icon: Icon(Icons.search, color: Colors.white),
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            prefixIcon: const Icon(Icons.search, color: AppColors.muted),
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            fillColor: AppColors.surface,
           ),
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: AppColors.text),
           onChanged: (value) {
             setState(() {
               _searchQuery = value.toLowerCase();
             });
           },
         ),
-        backgroundColor: const Color(0xFF00BFA5),
+        backgroundColor: AppColors.background,
       ),
       body: Column(
         children: [
@@ -106,7 +137,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.all(8),
             child: Row(
-              children: ["Tất cả", "Cà phê", "Trà", "Nước ép", "Đồ ăn"].map((cat) {
+              children: ["Tất cả", "Cà phê", "Trà", "Nước ép", "Đồ ăn"].map((
+                cat,
+              ) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
@@ -117,8 +150,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
                         _selectedCategory = cat;
                       });
                     },
-                    selectedColor: const Color(0xFF00BFA5).withOpacity(0.3),
-                    checkmarkColor: const Color(0xFF00BFA5),
+                    selectedColor: AppColors.primarySoft,
+                    checkmarkColor: AppColors.primary,
                   ),
                 );
               }).toList(),
@@ -141,13 +174,20 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 }
 
                 final products = snapshot.data!.where((p) {
-                  final nameMatch = p['ProductName'].toString().toLowerCase().contains(_searchQuery);
-                  final categoryMatch = _selectedCategory == "Tất cả" || p['Category'] == _selectedCategory;
+                  final nameMatch = p['ProductName']
+                      .toString()
+                      .toLowerCase()
+                      .contains(_searchQuery);
+                  final categoryMatch =
+                      _selectedCategory == "Tất cả" ||
+                      p['Category'] == _selectedCategory;
                   return nameMatch && categoryMatch;
                 }).toList();
 
                 if (products.isEmpty) {
-                  return const Center(child: Text('Không tìm thấy món nước nào.'));
+                  return const Center(
+                    child: Text('Không tìm thấy món nước nào.'),
+                  );
                 }
 
                 return ListView.builder(
@@ -155,24 +195,22 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   itemBuilder: (context, index) {
                     final product = products[index];
                     return Card(
-                      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       child: ListTile(
                         leading: Container(
-                          width: 50,
-                          height: 50,
+                          width: 56,
+                          height: 56,
                           decoration: BoxDecoration(
-                            color: _getCategoryColor(product['Category']).withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(12),
+                            color: _getCategoryColor(
+                              product['Category'],
+                            ).withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                           clipBehavior: Clip.antiAlias,
-                          child: product['ImageUrl'] != null && product['ImageUrl'].toString().isNotEmpty
-                              ? Image.network(
-                                  product['ImageUrl'],
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) => 
-                                      Icon(_getCategoryIcon(product['Category']), color: _getCategoryColor(product['Category'])),
-                                )
-                              : Icon(_getCategoryIcon(product['Category']), color: _getCategoryColor(product['Category'])),
+                          child: _buildProductImage(product),
                         ),
                         title: Text(
                           product['ProductName'],
@@ -180,23 +218,26 @@ class _ProductListScreenState extends State<ProductListScreen> {
                         ),
                         subtitle: Text(
                           '${product['Price'].toStringAsFixed(0)} VNĐ',
-                          style: const TextStyle(color: Color(0xFF00BFA5), fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         trailing: PopupMenuButton(
                           itemBuilder: (BuildContext context) => [
                             PopupMenuItem(
                               child: const Text('Sửa'),
                               onTap: () {
-                                Future.delayed(
-                                  Duration.zero,
-                                  () {
-                                    _navigateToForm(product: product);
-                                  },
-                                );
+                                Future.delayed(Duration.zero, () {
+                                  _navigateToForm(product: product);
+                                });
                               },
                             ),
                             PopupMenuItem(
-                              child: const Text('Xóa', style: TextStyle(color: Colors.red)),
+                              child: const Text(
+                                'Xóa',
+                                style: TextStyle(color: Colors.red),
+                              ),
                               onTap: () {
                                 _deleteProduct(
                                   product['ProductID'],
@@ -216,7 +257,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xFF00BFA5),
+        backgroundColor: AppColors.primary,
         onPressed: () => _navigateToForm(),
         child: const Icon(Icons.add, color: Colors.white),
       ),
@@ -225,24 +266,29 @@ class _ProductListScreenState extends State<ProductListScreen> {
 
   IconData _getCategoryIcon(String category) {
     switch (category) {
-      case 'Cà phê': return Icons.coffee;
-      case 'Trà': return Icons.local_drink_rounded;
-      case 'Nước ép': return Icons.local_drink;
-      case 'Đồ ăn': return Icons.restaurant;
-      default: return Icons.category;
+      case 'Cà phê':
+        return Icons.coffee;
+      case 'Trà':
+        return Icons.local_drink_rounded;
+      case 'Nước ép':
+        return Icons.local_drink;
+      case 'Đồ ăn':
+        return Icons.restaurant;
+      default:
+        return Icons.category;
     }
   }
 
   Color _getCategoryColor(String category) {
     switch (category) {
       case 'Cà phê':
-        return Colors.brown;
+        return AppColors.secondary;
       case 'Trà':
-        return Colors.teal;
+        return AppColors.primary;
       case 'Nước ép':
-        return Colors.orange;
+        return AppColors.warning;
       case 'Đồ ăn':
-        return Colors.redAccent;
+        return AppColors.danger;
       default:
         return Colors.grey;
     }

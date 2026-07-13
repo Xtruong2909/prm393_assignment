@@ -5,6 +5,7 @@ import 'package:project/view/order_queue.dart';
 import 'package:project/view/product_list_screen.dart';
 import 'package:project/view/report_screen.dart';
 import 'package:project/view/user_list_screen.dart';
+import 'package:project/view/app_theme.dart';
 
 class AdminHomeScreen extends StatelessWidget {
   const AdminHomeScreen({super.key});
@@ -31,12 +32,11 @@ class AdminHomeScreen extends StatelessWidget {
     final name = AuthSession.currentUser?.fullName ?? 'Admin';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        title: const Text('Quản trị Quán Nước', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFF00BFA5),
-        foregroundColor: Colors.white,
-        elevation: 0,
+        title: const Text(
+          'Quản trị Quán Nước',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         actions: [
           IconButton(
             onPressed: () => _logout(context),
@@ -51,27 +51,41 @@ class AdminHomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10),
-                ],
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.border),
               ),
               child: Row(
                 children: [
                   CircleAvatar(
-                    radius: 30,
-                    backgroundColor: const Color(0xFF00BFA5),
-                    child: Text(name[0], style: const TextStyle(color: Colors.white, fontSize: 24)),
+                    radius: 24,
+                    backgroundColor: AppColors.primarySoft,
+                    child: Text(
+                      name[0],
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 15),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Chào mừng quay lại,', style: TextStyle(color: Colors.grey.shade600)),
-                      Text(name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                      Text(
+                        'Chào mừng quay lại,',
+                        style: TextStyle(color: Colors.grey.shade600),
+                      ),
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -96,7 +110,7 @@ class AdminHomeScreen extends StatelessWidget {
                   title: 'Tài khoản',
                   subtitle: 'Quản lý nhân viên',
                   icon: Icons.people_alt_rounded,
-                  color: Colors.indigo,
+                  color: AppColors.primary,
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const UserListScreen()),
@@ -107,10 +121,12 @@ class AdminHomeScreen extends StatelessWidget {
                   title: 'Thực đơn',
                   subtitle: 'Món nước & Giá',
                   icon: Icons.local_bar_rounded,
-                  color: Colors.orange,
+                  color: AppColors.secondary,
                   onTap: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const ProductListScreen()),
+                    MaterialPageRoute(
+                      builder: (_) => const ProductListScreen(),
+                    ),
                   ),
                 ),
                 _buildModernCard(
@@ -118,7 +134,7 @@ class AdminHomeScreen extends StatelessWidget {
                   title: 'Báo cáo',
                   subtitle: 'Phân tích doanh thu',
                   icon: Icons.analytics_rounded,
-                  color: Colors.teal,
+                  color: AppColors.success,
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const ReportScreen()),
@@ -129,7 +145,7 @@ class AdminHomeScreen extends StatelessWidget {
                   title: 'Pha chế',
                   subtitle: 'Hàng đợi đơn hàng',
                   icon: Icons.coffee_maker_rounded,
-                  color: Colors.brown,
+                  color: AppColors.warning,
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const OrderQueueScreen()),
@@ -154,16 +170,14 @@ class AdminHomeScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: color.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 5)),
-        ],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -180,7 +194,10 @@ class AdminHomeScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
                 ),
                 Text(
                   subtitle,

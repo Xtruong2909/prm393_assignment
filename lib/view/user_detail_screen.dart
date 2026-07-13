@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project/view/app_theme.dart';
 import 'package:project/repository/auth_session.dart';
 import 'package:project/repository/database_helper.dart';
 
@@ -6,11 +7,7 @@ class UserDetailScreen extends StatefulWidget {
   final int userId;
   final VoidCallback? onUserUpdated;
 
-  const UserDetailScreen({
-    super.key,
-    required this.userId,
-    this.onUserUpdated,
-  });
+  const UserDetailScreen({super.key, required this.userId, this.onUserUpdated});
 
   @override
   State<UserDetailScreen> createState() => _UserDetailScreenState();
@@ -56,9 +53,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Lỗi: $e')));
       }
     }
   }
@@ -77,7 +74,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Thông tin người dùng'),
-        backgroundColor: Colors.blue,
+        backgroundColor: AppColors.background,
       ),
       body: _userData == null
           ? const Center(child: CircularProgressIndicator())
@@ -105,10 +102,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                     const SizedBox(height: 24),
 
                     // Full Name (Read-only)
-                    _buildReadOnlyField(
-                      'Họ và tên',
-                      _userData!['FullName'],
-                    ),
+                    _buildReadOnlyField('Họ và tên', _userData!['FullName']),
                     const SizedBox(height: 16),
 
                     // Username (Read-only)
@@ -172,8 +166,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         Expanded(
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  _isEditing ? Colors.green : Colors.blue,
+                              backgroundColor: _isEditing
+                                  ? AppColors.success
+                                  : AppColors.primary,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
                             onPressed: () {
@@ -197,8 +192,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.grey,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                               onPressed: () {
                                 setState(() {
@@ -223,11 +219,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     );
   }
 
-  Widget _buildReadOnlyField(
-    String label,
-    String value, {
-    Color? roleColor,
-  }) {
+  Widget _buildReadOnlyField(String label, String value, {Color? roleColor}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -253,7 +245,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             style: TextStyle(
               fontSize: 16,
               color: roleColor ?? Colors.black87,
-              fontWeight: roleColor != null ? FontWeight.bold : FontWeight.normal,
+              fontWeight: roleColor != null
+                  ? FontWeight.bold
+                  : FontWeight.normal,
             ),
           ),
         ),
@@ -264,9 +258,9 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   Color _getRoleColor(String role) {
     switch (role) {
       case 'Admin':
-        return Colors.red;
+        return AppColors.danger;
       case 'Waiter':
-        return Colors.blue;
+        return AppColors.primary;
       case 'Bartender':
         return Colors.purple;
       default:
