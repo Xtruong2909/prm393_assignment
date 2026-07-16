@@ -323,12 +323,12 @@ Dự án được thực hiện bởi nhóm sinh viên lớp PRM393.
 ### Chi tiết đóng góp
 
 | Thành viên | Vai trò | Trách nhiệm | Đóng góp chính |
-| :--- | :--- | :--- | :--- |
-| **Nguyễn Xuân Trường**<br/>([@Xtruong2909](https://github.com/Xtruong2909)) | **Leader** | Lập kế hoạch, điều phối, thiết kế kiến trúc hệ thống, tích hợp module và quản lý GitHub. | Dẫn dắt phát triển, review code, kiểm soát chất lượng và tích hợp tính năng. |
-| **Nguyễn Đăng Khoa**<br/>([@KhoaVNG](https://github.com/KhoaVNG)) | Member | Phát triển tính năng khách hàng, xác thực, thiết kế DB và chuẩn bị tài liệu kỹ thuật. | Đăng nhập/đăng ký, đặt hàng và đóng góp báo cáo kỹ thuật. |
-| **Nguyễn Ngọc Viên**<br/>([@zienk](https://github.com/zienk)) | Member | Quản lý sản phẩm, thực đơn, thiết kế UI/UX và tối ưu hiệu năng. | CRUD sản phẩm, cải thiện giao diện và fix bug. |
-| **Nguyễn Trung Nam**<br/>([@MingoUwU](https://github.com/MingoUwU)) | Member | Quản lý đơn hàng, xác nhận thanh toán và báo cáo. Hỗ trợ test và DB. | Workflow xử lý đơn, báo cáo doanh thu và unit test. |
-| **Lê Minh Huy**<br/>([@huystp](https://github.com/huystp)) | Member | Thiết kế schema DB, triển khai SQLite operations và thực hiện testing. | Phát triển database helper và kiểm thử chức năng. |
+| :---: | :--- | :--- | :--- |
+| <a href="https://github.com/Xtruong2909"><img src="https://github.com/Xtruong2909.png?size=96" width="48" height="48" alt="Avatar GitHub của Nguyễn Xuân Trường" /></a><br />**Nguyễn Xuân Trường**<br />[@Xtruong2909](https://github.com/Xtruong2909) | **Leader** | Lập kế hoạch, điều phối, thiết kế kiến trúc hệ thống, tích hợp module và quản lý GitHub. | Dẫn dắt phát triển, review code, kiểm soát chất lượng và tích hợp tính năng. |
+| <a href="https://github.com/KhoaVNG"><img src="https://github.com/KhoaVNG.png?size=96" width="48" height="48" alt="Avatar GitHub của Nguyễn Đăng Khoa" /></a><br />**Nguyễn Đăng Khoa**<br />[@KhoaVNG](https://github.com/KhoaVNG) | Member | Phát triển tính năng khách hàng, xác thực, thiết kế DB và chuẩn bị tài liệu kỹ thuật. | Đăng nhập/đăng ký, đặt hàng và đóng góp báo cáo kỹ thuật. |
+| <a href="https://github.com/zienk"><img src="https://github.com/zienk.png?size=96" width="48" height="48" alt="Avatar GitHub của Nguyễn Ngọc Viên" /></a><br />**Nguyễn Ngọc Viên**<br />[@zienk](https://github.com/zienk) | Member | Quản lý sản phẩm, thực đơn, thiết kế UI/UX và tối ưu hiệu năng. | CRUD sản phẩm, cải thiện giao diện và fix bug. |
+| <a href="https://github.com/MingoUwU"><img src="https://github.com/MingoUwU.png?size=96" width="48" height="48" alt="Avatar GitHub của Nguyễn Trung Nam" /></a><br />**Nguyễn Trung Nam**<br />[@MingoUwU](https://github.com/MingoUwU) | Member | Quản lý đơn hàng, xác nhận thanh toán và báo cáo. Hỗ trợ test và DB. | Workflow xử lý đơn, báo cáo doanh thu và unit test. |
+| <a href="https://github.com/huystp"><img src="https://github.com/huystp.png?size=96" width="48" height="48" alt="Avatar GitHub của Lê Minh Huy" /></a><br />**Lê Minh Huy**<br />[@huystp](https://github.com/huystp) | Member | Thiết kế schema DB, triển khai SQLite operations và thực hiện testing. | Phát triển database helper và kiểm thử chức năng. |
 
 ---
 
