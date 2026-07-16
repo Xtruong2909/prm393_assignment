@@ -298,6 +298,38 @@ Widget smoke test hiện kiểm tra ứng dụng render đúng màn hình đăng
 - Ảnh sản phẩm mẫu được tải từ URL bên ngoài nên cần kết nối mạng để hiển thị đầy đủ.
 - Repository chưa có file giấy phép; mọi quyền được bảo lưu cho đến khi một license được bổ sung.
 
+## 👥 Đội ngũ phát triển
+
+Dự án được thực hiện bởi nhóm sinh viên lớp PRM393.
+
+### Contributors
+
+<a href="https://github.com/Xtruong2909">
+  <img src="https://github.com/Xtruong2909.png" width="60px;" alt="Nguyễn Xuân Trường"/>
+</a>
+<a href="https://github.com/KhoaVNG">
+  <img src="https://github.com/KhoaVNG.png" width="60px;" alt="Nguyễn Đăng Khoa"/>
+</a>
+<a href="https://github.com/zienk">
+  <img src="https://github.com/zienk.png" width="60px;" alt="Nguyễn Ngọc Viên"/>
+</a>
+<a href="https://github.com/MingoUwU">
+  <img src="https://github.com/MingoUwU.png" width="60px;" alt="Nguyễn Trung Nam"/>
+</a>
+<a href="https://github.com/huystp">
+  <img src="https://github.com/huystp.png" width="60px;" alt="Lê Minh Huy"/>
+</a>
+
+### Chi tiết đóng góp
+
+| Thành viên | Vai trò | Trách nhiệm | Đóng góp chính |
+| :--- | :--- | :--- | :--- |
+| **Nguyễn Xuân Trường**<br/>([@Xtruong2909](https://github.com/Xtruong2909)) | **Leader** | Lập kế hoạch, điều phối, thiết kế kiến trúc hệ thống, tích hợp module và quản lý GitHub. | Dẫn dắt phát triển, review code, kiểm soát chất lượng và tích hợp tính năng. |
+| **Nguyễn Đăng Khoa**<br/>([@KhoaVNG](https://github.com/KhoaVNG)) | Member | Phát triển tính năng khách hàng, xác thực, thiết kế DB và chuẩn bị tài liệu kỹ thuật. | Đăng nhập/đăng ký, đặt hàng và đóng góp báo cáo kỹ thuật. |
+| **Nguyễn Ngọc Viên**<br/>([@zienk](https://github.com/zienk)) | Member | Quản lý sản phẩm, thực đơn, thiết kế UI/UX và tối ưu hiệu năng. | CRUD sản phẩm, cải thiện giao diện và fix bug. |
+| **Nguyễn Trung Nam**<br/>([@MingoUwU](https://github.com/MingoUwU)) | Member | Quản lý đơn hàng, xác nhận thanh toán và báo cáo. Hỗ trợ test và DB. | Workflow xử lý đơn, báo cáo doanh thu và unit test. |
+| **Lê Minh Huy**<br/>([@huystp](https://github.com/huystp)) | Member | Thiết kế schema DB, triển khai SQLite operations và thực hiện testing. | Phát triển database helper và kiểm thử chức năng. |
+
 ---
 
 <div align="center">
