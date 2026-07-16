@@ -17,6 +17,7 @@ Future<void> main() async {
     await DatabaseHelper.instance.database.timeout(const Duration(seconds: 3));
   } catch (e) {
     // Database error
+
   }
   runApp(
     MultiProvider(

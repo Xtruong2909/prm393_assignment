@@ -46,9 +46,7 @@ class _UserListScreenState extends State<UserListScreen> {
                 _loadUsers();
                 if (mounted) {
                   Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Xóa người dùng thành công')),
-                  );
+                  AppSnackBar.showSuccess(context, 'Xóa người dùng thành công');
                 }
               },
               child: const Text('Xóa', style: TextStyle(color: Colors.red)),
@@ -120,18 +118,13 @@ class _UserListScreenState extends State<UserListScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  leading: CircleAvatar(
+                  leading: AvatarHelper.buildAvatar(
+                    user['Avatar'],
+                    user['FullName'],
                     radius: 25,
-                    backgroundColor: _getRoleColor(
-                      user['Role'],
-                    ).withOpacity(0.1),
-                    child: Text(
-                      user['FullName'][0],
-                      style: TextStyle(
-                        color: _getRoleColor(user['Role']),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    fontSize: 16,
+                    fallbackBgColor: _getRoleColor(user['Role']).withValues(alpha: 0.1),
+                    fallbackTextColor: _getRoleColor(user['Role']),
                   ),
                   title: Text(
                     user['FullName'],

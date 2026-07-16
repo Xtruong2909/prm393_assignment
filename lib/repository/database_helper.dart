@@ -23,7 +23,7 @@ class DatabaseHelper {
 
     return openDatabase(
       path,
-      version: 6,
+      version: 7,
       onConfigure: _onConfigure,
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
@@ -48,6 +48,14 @@ class DatabaseHelper {
     if (oldVersion >= 5 && oldVersion < 6) {
       await _useBundledProductImages(db);
     }
+
+    if (oldVersion < 7) {
+      try {
+        await db.execute('ALTER TABLE Users ADD COLUMN Avatar TEXT');
+      } catch (e) {
+        // Column may already exist
+      }
+    }
   }
 
   Future<void> _createDB(Database db, int version) async {
@@ -62,7 +70,8 @@ class DatabaseHelper {
         Username TEXT UNIQUE NOT NULL,
         Password $textType,
         FullName $textType,
-        Role $textType
+        Role $textType,
+        Avatar TEXT
       )
     ''');
 
@@ -275,6 +284,16 @@ class DatabaseHelper {
     return db.update(
       'Users',
       {'Role': newRole},
+      where: 'UserID = ?',
+      whereArgs: [userId],
+    );
+  }
+
+  Future<int> updateUserAvatar(int userId, String? avatarKey) async {
+    final db = await database;
+    return db.update(
+      'Users',
+      {'Avatar': avatarKey},
       where: 'UserID = ?',
       whereArgs: [userId],
     );

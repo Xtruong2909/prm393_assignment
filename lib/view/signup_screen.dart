@@ -19,9 +19,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (_userController.text.isEmpty ||
         _passController.text.isEmpty ||
         _nameController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Vui lòng điền đầy đủ thông tin")),
-      );
+      AppSnackBar.showWarning(context, "Vui lòng điền đầy đủ thông tin");
       return;
     }
 
@@ -34,15 +32,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         'Role': 'Customer',
       });
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Đăng ký thành công! Hãy đăng nhập.")),
-        );
+        AppSnackBar.showSuccess(context, "Đăng ký thành công! Hãy đăng nhập.");
         Navigator.pop(context);
       }
     } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Lỗi: Tên đăng nhập đã tồn tại")));
+      AppSnackBar.showError(context, "Tên đăng nhập đã tồn tại");
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

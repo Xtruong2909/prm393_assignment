@@ -25,9 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
     String password = _passController.text.trim();
 
     if (username.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Vui lòng nhập tài khoản và mật khẩu")),
-      );
+      AppSnackBar.showWarning(context, "Vui lòng nhập tài khoản và mật khẩu");
       return;
     }
 
@@ -60,14 +58,10 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       } else {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Tài khoản hoặc mật khẩu không đúng!")),
-        );
+        AppSnackBar.showError(context, "Tài khoản hoặc mật khẩu không đúng!");
       }
     } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Lỗi hệ thống: $e")));
+      AppSnackBar.showError(context, "Lỗi hệ thống: $e");
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

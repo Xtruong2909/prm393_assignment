@@ -46,11 +46,7 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
         : newStatus == 'Occupied'
         ? 'Đang dùng'
         : 'Trống';
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text("Đã chuyển ${widget.table.tableName} sang $vietStatus"),
-      ),
-    );
+    AppSnackBar.showInfo(context, "Đã chuyển ${widget.table.tableName} sang $vietStatus");
   }
 
   Future<void> _reloadStatusFromDb() async {
@@ -95,9 +91,7 @@ class _TableDetailScreenState extends State<TableDetailScreen> {
     if (_activeOrderId == null) return;
     await DatabaseHelper.instance.completePayment(_activeOrderId!);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Thanh toán thành công, bàn đã về Empty')),
-    );
+    AppSnackBar.showSuccess(context, 'Thanh toán thành công, bàn đã về Empty');
     await _reloadStatusFromDb();
   }
 

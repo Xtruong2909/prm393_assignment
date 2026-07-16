@@ -42,9 +42,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
     try {
       await _dbHelper.updateUserRole(widget.userId, _selectedRole);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Cập nhật vai trò thành công')),
-        );
+        AppSnackBar.showSuccess(context, 'Cập nhật vai trò thành công');
         widget.onUserUpdated?.call();
         setState(() {
           _isEditing = false;
@@ -53,9 +51,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Lỗi: $e')));
+        AppSnackBar.showError(context, 'Lỗi: $e');
       }
     }
   }
@@ -86,17 +82,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                   children: [
                     // Avatar section
                     Center(
-                      child: CircleAvatar(
+                      child: AvatarHelper.buildAvatar(
+                        _userData!['Avatar'],
+                        _userData!['FullName'],
                         radius: 50,
-                        backgroundColor: _getRoleColor(_userData!['Role']),
-                        child: Text(
-                          _userData!['FullName'][0],
-                          style: const TextStyle(
-                            fontSize: 32,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        fontSize: 32,
+                        fallbackBgColor: _getRoleColor(_userData!['Role']),
+                        fallbackTextColor: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 24),

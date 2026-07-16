@@ -54,11 +54,7 @@ class _OrderScreenState extends State<OrderScreen> {
       );
 
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Đã tạo order #$orderId cho ${widget.tableName}'),
-        ),
-      );
+      AppSnackBar.showSuccess(context, 'Đã tạo order #$orderId cho ${widget.tableName}');
 
       if (AuthSession.currentUser?.role == 'Customer') {
         Navigator.of(context).pushAndRemoveUntil(
@@ -78,9 +74,7 @@ class _OrderScreenState extends State<OrderScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Không thể tạo order: $e')));
+      AppSnackBar.showError(context, 'Không thể tạo order: $e');
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);

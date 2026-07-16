@@ -4,6 +4,7 @@ class User {
   final String password;
   final String fullName;
   final String role; // 'Admin', 'Waiter', 'Bartender'
+  final String? avatar;
 
   User({
     this.userId,
@@ -11,6 +12,7 @@ class User {
     required this.password,
     required this.fullName,
     required this.role,
+    this.avatar,
   });
 
   Map<String, dynamic> toMap() {
@@ -20,6 +22,7 @@ class User {
       'Password': password,
       'FullName': fullName,
       'Role': role,
+      'Avatar': avatar,
     };
   }
 
@@ -30,6 +33,7 @@ class User {
       password: map['Password'] as String,
       fullName: map['FullName'] as String,
       role: map['Role'] as String,
+      avatar: map['Avatar'] as String?,
     );
   }
 }

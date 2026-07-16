@@ -49,16 +49,12 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
 
   Future<void> _saveProduct() async {
     if (_nameController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Vui lòng nhập tên sản phẩm')),
-      );
+      AppSnackBar.showWarning(context, 'Vui lòng nhập tên sản phẩm');
       return;
     }
 
     if (_priceController.text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Vui lòng nhập giá')));
+      AppSnackBar.showWarning(context, 'Vui lòng nhập giá');
       return;
     }
 
@@ -76,9 +72,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
           'Description': _descriptionController.text,
         });
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Cập nhật sản phẩm thành công')),
-          );
+          AppSnackBar.showSuccess(context, 'Cập nhật sản phẩm thành công');
         }
       } else {
         // Add new product
@@ -89,9 +83,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
           'Description': _descriptionController.text,
         });
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Thêm sản phẩm thành công')),
-          );
+          AppSnackBar.showSuccess(context, 'Thêm sản phẩm thành công');
         }
       }
 
@@ -100,9 +92,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Lỗi: $e')));
+        AppSnackBar.showError(context, 'Lỗi: $e');
       }
     } finally {
       if (mounted) {

@@ -64,9 +64,7 @@ class _TableListScreenState extends State<TableListScreen> {
               if (mounted) {
                 setState(() {});
                 Navigator.pop(ctx);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Bàn $tableName đã được dọn.')),
-                );
+                AppSnackBar.showInfo(context, 'Bàn $tableName đã được dọn.');
               }
             },
             child: const Text('Xác nhận'),

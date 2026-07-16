@@ -48,9 +48,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 _loadProducts();
                 if (mounted) {
                   Navigator.of(context).pop();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Xóa sản phẩm thành công')),
-                  );
+                  AppSnackBar.showSuccess(context, 'Xóa sản phẩm thành công');
                 }
               },
               child: const Text('Xóa', style: TextStyle(color: Colors.red)),

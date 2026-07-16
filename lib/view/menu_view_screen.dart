@@ -75,9 +75,7 @@ class _MenuViewScreenState extends State<MenuViewScreen> {
 
   void _goToOrderScreen() {
     if (_cart.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Bạn chưa chọn món nào.')));
+      AppSnackBar.showWarning(context, 'Bạn chưa chọn món nào.');
       return;
     }
 

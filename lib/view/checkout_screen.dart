@@ -55,9 +55,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Thanh toán thất bại: $e')));
+      AppSnackBar.showError(context, 'Thanh toán thất bại: $e');
     } finally {
       if (mounted) setState(() => _paying = false);
     }
