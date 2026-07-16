@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Beverage Manager logo</title>
+  <desc>A fresh drink glass combined with a check mark and rising bubbles.</desc>
+  <defs>
+    <linearGradient id="bg" x1="70" y1="48" x2="452" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00D6B4"/>
+      <stop offset="0.55" stop-color="#00A995"/>
+      <stop offset="1" stop-color="#007A71"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="178" y1="224" x2="344" y2="410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF6D00"/>
+    </linearGradient>
+    <filter id="shadow" x="38" y="46" width="436" height="436" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#004F48" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <rect x="48" y="48" width="416" height="416" rx="116" fill="url(#bg)" filter="url(#shadow)"/>
+  <path d="M349 106L322 194" stroke="white" stroke-width="22" stroke-linecap="round"/>
+  <path d="M151 196H361L334 388C331 408 314 423 294 423H218C198 423 181 408 178 388L151 196Z" fill="white" fill-opacity="0.96"/>
+  <path d="M174 256H338L320 384C319 395 309 403 298 403H214C203 403 193 395 192 384L174 256Z" fill="url(#drink)"/>
+  <path d="M206 321L240 355L307 288" stroke="white" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="203" cy="155" r="18" fill="#B9FFF3"/>
+  <circle cx="252" cy="127" r="12" fill="#B9FFF3" fill-opacity="0.82"/>
+  <circle cx="287" cy="163" r="9" fill="#B9FFF3" fill-opacity="0.68"/>
+</svg>

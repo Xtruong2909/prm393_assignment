@@ -1,0 +1,66 @@
+<svg width="1400" height="480" viewBox="0 0 1400 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Beverage Manager</title>
+  <desc>Repository banner for a local-first beverage shop operations application.</desc>
+  <defs>
+    <linearGradient id="heroBg" x1="70" y1="20" x2="1327" y2="513" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071E22"/>
+      <stop offset="0.52" stop-color="#0B3436"/>
+      <stop offset="1" stop-color="#005D58"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="168" y1="105" x2="420" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14E3C1"/>
+      <stop offset="1" stop-color="#00A68F"/>
+    </linearGradient>
+    <linearGradient id="drink" x1="230" y1="226" x2="365" y2="382" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF6D00"/>
+    </linearGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#5BFFF0" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="cardShadow" x="76" y="40" width="410" height="410" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#001B1B" flood-opacity="0.36"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="480" rx="36" fill="url(#heroBg)"/>
+  <rect width="1400" height="480" rx="36" fill="url(#dots)"/>
+  <circle cx="1350" cy="-20" r="300" fill="#00BFA5" fill-opacity="0.08"/>
+  <circle cx="1280" cy="480" r="240" fill="#FF8A27" fill-opacity="0.07"/>
+  <path d="M1187 0C1116 98 1125 172 1214 222C1302 272 1372 246 1400 221V0H1187Z" fill="#00BFA5" fill-opacity="0.06"/>
+
+  <g filter="url(#cardShadow)">
+    <rect x="112" y="76" width="338" height="338" rx="92" fill="url(#accent)"/>
+    <path d="M355 123L334 195" stroke="white" stroke-width="18" stroke-linecap="round"/>
+    <path d="M190 196H368L346 359C344 376 329 389 312 389H246C229 389 214 376 212 359L190 196Z" fill="white" fill-opacity="0.97"/>
+    <path d="M210 248H348L332 355C331 364 323 371 314 371H244C235 371 227 364 226 355L210 248Z" fill="url(#drink)"/>
+    <path d="M235 302L264 331L321 274" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="235" cy="161" r="15" fill="#C8FFF7"/>
+    <circle cx="277" cy="137" r="10" fill="#C8FFF7" fill-opacity="0.82"/>
+    <circle cx="307" cy="165" r="7" fill="#C8FFF7" fill-opacity="0.7"/>
+  </g>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <rect x="523" y="98" width="156" height="34" rx="17" fill="#00BFA5" fill-opacity="0.16" stroke="#2FE5CC" stroke-opacity="0.36"/>
+    <text x="601" y="121" fill="#8DFFF0" font-size="15" font-weight="700" letter-spacing="2.2" text-anchor="middle">LOCAL-FIRST</text>
+    <text x="520" y="205" fill="white" font-size="67" font-weight="800" letter-spacing="-2.2">Beverage</text>
+    <text x="520" y="276" fill="#5BFFF0" font-size="67" font-weight="800" letter-spacing="-2.2">Manager.</text>
+    <text x="523" y="326" fill="#C6DAD8" font-size="22" font-weight="400">From table to takeaway — one smooth workflow.</text>
+
+    <g transform="translate(523 356)">
+      <rect width="132" height="42" rx="21" fill="white" fill-opacity="0.08"/>
+      <circle cx="22" cy="21" r="6" fill="#2FE5CC"/>
+      <text x="39" y="27" fill="#E9FFFC" font-size="16" font-weight="600">Flutter</text>
+    </g>
+    <g transform="translate(668 356)">
+      <rect width="126" height="42" rx="21" fill="white" fill-opacity="0.08"/>
+      <circle cx="22" cy="21" r="6" fill="#FF9D45"/>
+      <text x="39" y="27" fill="#E9FFFC" font-size="16" font-weight="600">SQLite</text>
+    </g>
+    <g transform="translate(807 356)">
+      <rect width="174" height="42" rx="21" fill="white" fill-opacity="0.08"/>
+      <circle cx="22" cy="21" r="6" fill="#73A7FF"/>
+      <text x="39" y="27" fill="#E9FFFC" font-size="16" font-weight="600">Material 3</text>
+    </g>
+  </g>
+</svg>
